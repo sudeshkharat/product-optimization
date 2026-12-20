@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RevBoostAI — Logo Options</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0a0f1e;
+      min-height: 100vh;
+      padding: 48px 40px;
+      color: #fff;
+    }
+    h1 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 36px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      border-color: rgba(40,116,240,0.50);
+      transform: translateY(-4px);
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #fff;
+    }
+    .brand-name .accent { color: #2874f0; }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      margin-top: 4px;
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bottom-row {
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+    }
+    .card.featured {
+      max-width: 340px;
+      flex: 1;
+      border-color: rgba(6,182,212,0.45);
+      background: linear-gradient(135deg, #111827 60%, #0c1f3a);
+      position: relative;
+    }
+    .card.featured::before {
+      content: '✦ CUSTOM CONCEPT';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #1d4ed8, #06b6d4);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 3px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .card.featured .label { color: rgba(6,182,212,0.75); }
+  </style>
+</head>
+<body>
+
+<h1>RevBoostAI — Logo Concepts</h1>
+
+<div class="grid">
+
+  <!-- 1. Trending arrow (current, refined) -->
+  <div class="card">
+    <div class="logo-wrap">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#2874f0"/>
+        <polyline points="8 34 20 22 28 30 40 16" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="33 16 40 16 40 23" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 1 — Trend Arrow</div>
+  </div>
+
+  <!-- 2. Lightning bolt / Zap -->
+  <div class="card">
+    <div class="logo-wrap">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="url(#g2)"/>
+        <polygon points="28,8 16,26 24,26 20,40 32,22 24,22" fill="white"/>
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 2 — Lightning Bolt</div>
+  </div>
+
+  <!-- 3. Hexagon + R lettermark -->
+  <div class="card">
+    <div class="logo-wrap">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <path d="M24 4 L42 14 L42 34 L24 44 L6 34 L6 14 Z" fill="url(#g3)"/>
+        <text x="24" y="31" text-anchor="middle" fill="white" font-size="22" font-weight="900" font-family="Segoe UI,system-ui,sans-serif">R</text>
+        <defs>
+          <linearGradient id="g3" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2874f0"/>
+            <stop offset="100%" stop-color="#1e40af"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 3 — Hex Lettermark</div>
+  </div>
+
+  <!-- 4. Speed gauge / dial -->
+  <div class="card">
+    <div class="logo-wrap">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#0f172a"/>
+        <circle cx="24" cy="26" r="14" stroke="#1e3a8a" stroke-width="2"/>
+        <path d="M12 26 A12 12 0 0 1 36 26" stroke="url(#g4)" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="24" y1="26" x2="32" y2="16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="24" cy="26" r="2.5" fill="#2874f0"/>
+        <defs>
+          <linearGradient id="g4" x1="12" y1="26" x2="36" y2="26">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#22c55e"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 4 — Speed Gauge</div>
+  </div>
+
+  <!-- 5. AI brain / neural network nodes -->
+  <div class="card">
+    <div class="logo-wrap">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="url(#g5)"/>
+        <!-- nodes -->
+        <circle cx="12" cy="36" r="3.5" fill="rgba(255,255,255,0.90)"/>
+        <circle cx="24" cy="24" r="4"   fill="white"/>
+        <circle cx="36" cy="14" r="3.5" fill="rgba(255,255,255,0.90)"/>
+        <circle cx="12" cy="14" r="3"   fill="rgba(255,255,255,0.60)"/>
+        <circle cx="36" cy="36" r="3"   fill="rgba(255,255,255,0.60)"/>
+        <!-- connections -->
+        <line x1="12" y1="36" x2="24" y2="24" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+        <line x1="24" y1="24" x2="36" y2="14" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+        <line x1="12" y1="14" x2="24" y2="24" stroke="rgba(255,255,255,0.30)" stroke-width="1.2"/>
+        <line x1="24" y1="24" x2="36" y2="36" stroke="rgba(255,255,255,0.30)" stroke-width="1.2"/>
+        <!-- arrow tip on top-right line -->
+        <polyline points="31,12 36,14 34,19" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="g5" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#2874f0"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 5 — Neural Network</div>
+  </div>
+
+  <!-- 6. Rocket / launch -->
+  <div class="card">
+    <div class="logo-wrap">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="url(#g6)"/>
+        <!-- rocket body -->
+        <path d="M24 8 C24 8 32 16 32 26 L24 32 L16 26 C16 16 24 8 24 8Z" fill="white"/>
+        <!-- rocket window -->
+        <circle cx="24" cy="22" r="3.5" fill="url(#g6)" opacity="0.7"/>
+        <!-- fins -->
+        <path d="M16 26 L10 34 L16 32 Z" fill="rgba(255,255,255,0.65)"/>
+        <path d="M32 26 L38 34 L32 32 Z" fill="rgba(255,255,255,0.65)"/>
+        <!-- flame -->
+        <path d="M20 32 C20 36 22 38 24 40 C26 38 28 36 28 32 Z" fill="rgba(255,220,80,0.90)"/>
+        <defs>
+          <linearGradient id="g6" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#2874f0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 6 — Rocket Launch</div>
+  </div>
+
+  <!-- bottom row: options 7, 8, 9 -->
+  <div class="bottom-row">
+
+  <!-- 7. Hex + Lightning-R (custom combo of 2 & 3) -->
+  <div class="card featured">
+    <div class="logo-wrap">
+      <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+        <!-- Hexagon body: blue → cyan gradient -->
+        <path d="M24 4 L42 14 L42 34 L24 44 L6 34 L6 14 Z" fill="url(#g7)"/>
+        <!-- Subtle inner hex stroke for depth -->
+        <path d="M24 7 L39 15.5 L39 32.5 L24 41 L9 32.5 L9 15.5 Z"
+              stroke="rgba(255,255,255,0.13)" stroke-width="1" fill="none"/>
+
+        <!-- ── Lightning-R ── -->
+        <!-- Left vertical stem -->
+        <line x1="12" y1="10" x2="12" y2="38"
+              stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Bowl: top of stem → bulges right → back to mid-stem -->
+        <path d="M12 10 Q31 10 31 19 Q31 27 12 27"
+              stroke="white" stroke-width="4.5" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Lightning-bolt leg: 4 points with the classic "kink" -->
+        <!-- (21,27)→(30,32): first diagonal down-right               -->
+        <!-- (30,32)→(24,32): sharp horizontal notch BACK LEFT        -->
+        <!-- (24,32)→(32,39): second diagonal down-right (the bolt)   -->
+        <polyline points="21,27 30,32 24,32 32,39"
+                  stroke="white" stroke-width="4.5" fill="none"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Tiny arc-glow at the kink for the "electric" feel -->
+        <circle cx="24" cy="32" r="2.5" fill="rgba(6,182,212,0.7)"/>
+
+        <defs>
+          <linearGradient id="g7" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Listing Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 7 — Hex Lightning-R</div>
+  </div>
+
+  <!-- 8. Gear + Lightning-R  (automotive engineering + AI speed + brand) -->
+  <div class="card featured">
+    <div class="logo-wrap">
+      <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+        <!-- 8-tooth gear: automotive precision engineering -->
+        <polygon fill="url(#g8)" points="
+          45.7,20.6  45.7,27.4  40.8,26.7  37.8,34.0
+          41.8,36.9  36.9,41.8  34.0,37.8  26.7,40.8
+          27.4,45.7  20.6,45.7  21.3,40.8  14.0,37.8
+          11.1,41.8   6.2,36.9  10.2,34.0   7.2,26.7
+           2.3,27.4   2.3,20.6   7.2,21.3  10.2,14.0
+           6.2,11.1  11.1,6.2   14.0,10.2  21.3,7.2
+          20.6,2.3   27.4,2.3   26.7,7.2   34.0,10.2
+          36.9,6.2   41.8,11.1  37.8,14.0  40.8,21.3"/>
+        <!-- Inner hub ring for depth -->
+        <circle cx="24" cy="24" r="14" stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none"/>
+
+        <!-- ── Bold R lettermark ── -->
+        <!-- Stem: thicker, better centred in gear -->
+        <line x1="14" y1="11" x2="14" y2="37"
+              stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Bowl: cubic bezier gives a proper full rounded D-shape -->
+        <path d="M14 11 C37 11 37 30 14 30"
+              stroke="white" stroke-width="5.5" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Leg: single bold diagonal slash — reads as lightning without the messy kink -->
+        <line x1="27" y1="29" x2="37" y2="39"
+              stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Cyan spark at the bowl→leg junction: the AI ignition point -->
+        <circle cx="28" cy="30" r="3.2" fill="#06b6d4"/>
+        <circle cx="28" cy="30" r="1.5" fill="white"/>
+        <defs>
+          <linearGradient id="g8" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1e40af"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Automotive Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 8 — Gear Lightning-R</div>
+  </div>
+
+  <!-- 9. Spark Plug + AI  (spark plug IS the lightning bolt = automotive ignition + AI) -->
+  <div class="card featured">
+    <div class="logo-wrap">
+      <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="url(#g9)"/>
+
+        <!-- ── Spark plug (side view, centred) ── -->
+        <!-- Terminal post (very top) -->
+        <rect x="21" y="5" width="6" height="5" rx="2.5" fill="white"/>
+        <!-- Insulator body (upper, tapered) -->
+        <path d="M19 10 L20 18 L28 18 L29 10 Z" fill="white"/>
+        <!-- Hex nut section (widest, automotive detail) -->
+        <rect x="17" y="18" width="14" height="6" rx="1.5" fill="white"/>
+        <!-- Thread body (lower, narrower) -->
+        <rect x="20" y="24" width="8" height="9" rx="1" fill="rgba(255,255,255,0.90)"/>
+        <!-- Center electrode -->
+        <rect x="22.5" y="33" width="3" height="5" rx="1" fill="white"/>
+
+        <!-- Ground electrode (L-shape) -->
+        <path d="M27 36 L32 36 L32 40" stroke="white" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+        <!-- AI SPARK — lightning bolt in the gap between electrodes -->
+        <!-- Tiny ⚡ between center electrode tip and ground electrode bend -->
+        <polyline points="24,38 22,40 25,40 23,43"
+                  stroke="#fde68a" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round"
+                  fill="none"/>
+        <!-- Glow dot at spark point -->
+        <circle cx="24" cy="40" r="2.2" fill="rgba(253,230,138,0.35)"/>
+        <circle cx="24" cy="40" r="1.2" fill="#fbbf24"/>
+
+        <defs>
+          <linearGradient id="g9" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Automotive Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 9 — Spark Plug</div>
+  </div>
+
+  </div><!-- /bottom-row -->
+
+  <!-- 10. Gear icon + Tyre-O wordmark (both O's in "boost" = two tyres = a wheel pair) -->
+  <div class="card featured" style="grid-column:1/-1;max-width:480px;margin:0 auto">
+    <div class="logo-wrap" style="gap:18px">
+
+      <!-- Gear icon (same as Option 8, fresh gradient ID) -->
+      <svg width="58" height="58" viewBox="0 0 48 48" fill="none">
+        <polygon fill="url(#g10)" points="
+          45.7,20.6  45.7,27.4  40.8,26.7  37.8,34.0
+          41.8,36.9  36.9,41.8  34.0,37.8  26.7,40.8
+          27.4,45.7  20.6,45.7  21.3,40.8  14.0,37.8
+          11.1,41.8   6.2,36.9  10.2,34.0   7.2,26.7
+           2.3,27.4   2.3,20.6   7.2,21.3  10.2,14.0
+           6.2,11.1  11.1,6.2   14.0,10.2  21.3,7.2
+          20.6,2.3   27.4,2.3   26.7,7.2   34.0,10.2
+          36.9,6.2   41.8,11.1  37.8,14.0  40.8,21.3"/>
+        <circle cx="24" cy="24" r="14" stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none"/>
+        <line x1="14" y1="11" x2="14" y2="37" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M14 11 C37 11 37 30 14 30" stroke="white" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="27" y1="29" x2="37" y2="39" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="28" cy="30" r="3.2" fill="#06b6d4"/>
+        <circle cx="28" cy="30" r="1.5" fill="white"/>
+        <defs>
+          <linearGradient id="g10" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1e40af"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Tyre-O Wordmark -->
+      <div class="brand">
+        <div class="brand-name" style="font-size:26px;display:flex;align-items:center;gap:0;letter-spacing:-0.03em">
+          <span>RevB</span>
+          <!-- Tyre #1 replaces first "o" in "oost" -->
+          <svg width="17" height="26" viewBox="0 0 17 26" fill="none"
+               style="display:block;flex-shrink:0;margin:0 0.5px">
+            <!-- Outer tyre ring with tread dash marks -->
+            <!-- r=7.5, circumference≈47.1, 10 dashes: dash≈2.35, gap≈2.35 -->
+            <circle cx="8.5" cy="13" r="7.5" stroke="white" stroke-width="3.8"
+                    stroke-dasharray="2.35 2.35" stroke-dashoffset="1.2"/>
+            <!-- Inner rim -->
+            <circle cx="8.5" cy="13" r="4" stroke="#2874f0" stroke-width="1.6"/>
+            <!-- 3 spokes: up (270°), lower-right (30°), lower-left (150°) -->
+            <line x1="8.5" y1="13" x2="8.5" y2="9"   stroke="#2874f0" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="8.5" y1="13" x2="12" y2="15"   stroke="#2874f0" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="8.5" y1="13" x2="5"  y2="15"   stroke="#2874f0" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Centre hub -->
+            <circle cx="8.5" cy="13" r="1.6" fill="#2874f0"/>
+          </svg>
+          <!-- Tyre #2 replaces second "o" — two tyres side-by-side = wheel pair -->
+          <svg width="17" height="26" viewBox="0 0 17 26" fill="none"
+               style="display:block;flex-shrink:0;margin:0 0.5px">
+            <circle cx="8.5" cy="13" r="7.5" stroke="white" stroke-width="3.8"
+                    stroke-dasharray="2.35 2.35" stroke-dashoffset="1.2"/>
+            <circle cx="8.5" cy="13" r="4" stroke="#2874f0" stroke-width="1.6"/>
+            <line x1="8.5" y1="13" x2="8.5" y2="9"   stroke="#2874f0" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="8.5" y1="13" x2="12" y2="15"   stroke="#2874f0" stroke-width="1.4" stroke-linecap="round"/>
+            <line x1="8.5" y1="13" x2="5"  y2="15"   stroke="#2874f0" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="8.5" cy="13" r="1.6" fill="#2874f0"/>
+          </svg>
+          <span>st</span><span class="accent">AI</span>
+        </div>
+        <div class="brand-sub">eBay Automotive Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 10 — Tyre-O Wordmark (both OO = wheel pair)</div>
+  </div>
+
+  <!-- 11. Premium fine gear (12 teeth, shallow) + clean R -->
+  <div class="card featured" style="grid-column:1/-1;max-width:400px;margin:0 auto">
+    <div class="logo-wrap">
+      <svg width="56" height="56" viewBox="0 0 48 48" fill="none">
+
+        <!-- 12-tooth precision gear — teeth only 2.5 px deep, very refined -->
+        <polygon fill="url(#g11)" points="
+          45.9,22.1  45.9,25.9  43.4,25.7  41.7,32.2
+          43.9,33.3  42.0,36.6  40.0,35.2  35.2,40.0
+          36.6,42.0  33.3,43.9  32.2,41.7  25.7,43.4
+          25.9,45.9  22.1,45.9  22.3,43.4  15.8,41.7
+          14.7,43.9  11.4,42.0  12.8,40.0   8.0,35.2
+           6.0,36.6   4.1,33.3   6.3,32.2   4.6,25.7
+           2.1,25.9   2.1,22.1   4.6,22.3   6.3,15.8
+           4.1,14.7   6.0,11.4   8.0,12.8  12.8, 8.0
+          11.4, 6.0  14.7, 4.1  15.8, 6.3  22.3, 4.6
+          22.1, 2.1  25.9, 2.1  25.7, 4.6  32.2, 6.3
+          33.3, 4.1  36.6, 6.0  35.2, 8.0  40.0,12.8
+          42.0,11.4  43.9,14.7  41.7,15.8  43.4,22.3"/>
+
+        <!-- Dark hub: gives the R breathing room + creates depth layers -->
+        <circle cx="24" cy="24" r="16" fill="rgba(5,15,55,0.45)"/>
+        <!-- Subtle hub border ring -->
+        <circle cx="24" cy="24" r="16"
+                stroke="rgba(255,255,255,0.14)" stroke-width="0.8" fill="none"/>
+
+        <!-- Bold clean R (font-rendered, Option 3 style) -->
+        <text x="25" y="32" text-anchor="middle" fill="white"
+              font-size="24" font-weight="900"
+              font-family="Segoe UI, system-ui, sans-serif">R</text>
+
+        <defs>
+          <linearGradient id="g11" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1e40af"/>
+            <stop offset="100%" stop-color="#0ea5e9"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Automotive Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 11 — Fine Gear + Clean R</div>
+  </div>
+
+  <!-- 12. Dark bg + glowing gear OUTLINE (no fill) + bold R — most premium -->
+  <div class="card featured" style="grid-column:1/-1;max-width:400px;margin:0 auto">
+    <div class="logo-wrap">
+      <svg width="56" height="56" viewBox="0 0 48 48" fill="none">
+
+        <!-- Deep dark navy background -->
+        <rect width="48" height="48" rx="12" fill="#080f24"/>
+
+        <!-- Subtle radial glow — gives the gear a lit-from-within feel -->
+        <circle cx="24" cy="24" r="21" fill="url(#g12glow)"/>
+
+        <!-- Fine 12-tooth gear — STROKE ONLY, no fill. Precision/premium -->
+        <polygon fill="none"
+                 stroke="url(#g12ring)" stroke-width="1.8" stroke-linejoin="round"
+                 points="
+          45.9,22.1  45.9,25.9  43.4,25.7  41.7,32.2
+          43.9,33.3  42.0,36.6  40.0,35.2  35.2,40.0
+          36.6,42.0  33.3,43.9  32.2,41.7  25.7,43.4
+          25.9,45.9  22.1,45.9  22.3,43.4  15.8,41.7
+          14.7,43.9  11.4,42.0  12.8,40.0   8.0,35.2
+           6.0,36.6   4.1,33.3   6.3,32.2   4.6,25.7
+           2.1,25.9   2.1,22.1   4.6,22.3   6.3,15.8
+           4.1,14.7   6.0,11.4   8.0,12.8  12.8, 8.0
+          11.4, 6.0  14.7, 4.1  15.8, 6.3  22.3, 4.6
+          22.1, 2.1  25.9, 2.1  25.7, 4.6  32.2, 6.3
+          33.3, 4.1  36.6, 6.0  35.2, 8.0  40.0,12.8
+          42.0,11.4  43.9,14.7  41.7,15.8  43.4,22.3"/>
+
+        <!-- Inner hub ring — second concentric ring for depth -->
+        <circle cx="24" cy="24" r="16"
+                fill="none" stroke="url(#g12ring)" stroke-width="0.9" opacity="0.55"/>
+
+        <!-- Bold R — white, font-rendered, fully centred in hub -->
+        <text x="25" y="32" text-anchor="middle"
+              fill="white" font-size="24" font-weight="900"
+              font-family="Segoe UI, system-ui, sans-serif">R</text>
+
+        <defs>
+          <!-- Gear stroke gradient: light blue → cyan -->
+          <linearGradient id="g12ring" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#60b4ff"/>
+            <stop offset="100%" stop-color="#06b6d4"/>
+          </linearGradient>
+          <!-- Radial glow behind gear -->
+          <radialGradient id="g12glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#1d4ed8" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <div class="brand">
+        <div class="brand-name">RevBoost<span class="accent">AI</span></div>
+        <div class="brand-sub">eBay Automotive Intelligence</div>
+      </div>
+    </div>
+    <div class="label">Option 12 — Glowing Outline Gear + R</div>
+  </div>
+
+</div>
+</body>
+</html>

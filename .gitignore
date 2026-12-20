@@ -1,0 +1,17 @@
+# secrets
+.env
+*.env
+!.env.example
+# local data / user accounts
+*.db
+# dependencies and builds
+venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.vite/
+# caches and local tool settings
+debug_cache/
+.tavily_cache/
+.claude/settings.local.json

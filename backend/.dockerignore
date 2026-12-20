@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.env.example
+*.zip
+rebuild_index.py
+patch_notebook.py
+fix_order.py

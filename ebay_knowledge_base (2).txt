@@ -1,0 +1,705 @@
+
+DOCUMENT: eBay Listing Optimization Strategy (Motors Edition)
+
+SOURCE: eBay Export & Community Best Practices (Thread 32536641) - Motors Edition
+
+LAST UPDATED: 2026-01-20
+
+ROLE: Listing Coach / Strategy Advisor
+
+SECTION: Photo Strategy (Motors)
+
+Intent Triggers: how to take photos for car parts, image rules motors, photo tips, part photos
+
+Background Requirements: Solid white or neutral plain backdrop. For large parts (engines/transmissions), a clean shop floor/pallet is acceptable.
+
+Critical Shots Required:
+
+Full item view (Front/Back)
+
+PART NUMBER LABEL/STICKER (Must be legible)
+
+Connector Pins/Plugs (Close-up to show no corrosion)
+
+Mounting points/Tabs (To prove none are broken)
+
+Any defects/scratches (Point to them)
+
+Lighting: Soft, diffused lighting. Avoid glare on glossy plastic or metal parts.
+
+Props: Avoid rulers/props unless necessary. Use a clean hand/glove if holding small parts.
+
+Video Content: Allowed types include 360-degree walkaround, Engine running/Audio proof, Bench test demonstration. Videos appear in the 2nd slot of the gallery.
+
+SECTION: Mobile Optimization (Motors)
+
+Intent Triggers: mobile friendly motors, listing looks bad on phone, horizontal scroll
+
+Formatting Rules:
+
+Font Color: Black text on White background only.
+
+Font Size: 14px standard (Mechanics often view on mobile in shops).
+
+Structure: Use bullet points for 'Condition Notes' and 'Fitment Notes'.
+
+Forbidden: Do not use fixed-width tables or large images in descriptions.
+
+Policy Placement: Do NOT write Payment/Shipping/Returns in the description text. Use the dedicated eBay fields.
+
+SECTION: Ranking Factors (Motors)
+
+Intent Triggers: how to rank higher motors, best match algorithm car parts, seo
+
+Fitment Compatibility (CRITICAL): The #1 factor for Motors. If you don't map the Year/Make/Model in the Compatibility table (MVL), you will not appear in search results for specific vehicles. Do not just list cars in the description text.
+
+Handling Time: High impact. Mechanics need parts fast. 0-1 day handling is preferred. Recommendation: Ship within 24 hours.
+
+Listing Completeness: Fill 'Interchange Part Number' and 'Manufacturer Part Number' fields.
+
+SECTION: Format Strategy (Motors)
+
+Intent Triggers: auction or buy it now motors, listing format car parts
+
+Fixed Price: Best for 99% of Auto Parts, Replacement components, and Accessories. Benefits: Required for 'Immediate Payment' and Compatibility tables.
+
+Auction: Best for Rare Vintage Parts, Barn finds, Salvage vehicles with unknown value. Strategy: Rarely used for standard replacement parts.
+
+SECTION: Title Readability Guidelines (Motors)
+
+Intent Triggers: keyword stuffing motors, too many words, synonyms in title
+
+Core Principle: Titles must be readable. Buyers verify the part fits their specific car first, then the brand.
+
+Bad Practice (Stuffing): Example "Ford F150 F-150 Truck Pickup 2015 2016 Alternator Generator Charge". Issue: Repeating 'F150/F-150' and 'Truck/Pickup' wastes space. The Compatibility Table handles the years. Fix: Focus on Part Name and exact Fitment (e.g., 'Ford F-150 Alternator').
+
+Capitalization: Avoid ALL CAPS. It is hard to read. Exceptions allowed: OEM, NOS, NIB, VTG, ECU, PCM, TCM, VIN, LH, RH.
+
+Separators: Allowed: "|", "-", "/". Forbidden: "*", "!", "L@@K", "===", "Decoration".
+
+SECTION: General Title Formula (Motors)
+
+Note: Refer strictly to 'ebay_title_rules_db.json' for the specific Fitment-First formula.
+
+Formula: {Brand} {Part Name} {Position} for {Year} {Make} {Model} {MPN}
+
+Rules: Prioritize Fitment data over marketing adjectives.
+
+DOCUMENT: eBay Listing Optimization Strategy (General Goods)
+
+SOURCE: eBay Export - How to optimize your listings
+
+LAST UPDATED: 2026-01-20
+
+ROLE: Listing Coach / Strategy Advisor
+
+SECTION: Photo Strategy (General)
+
+Intent Triggers: how to take photos general items, image rules, photo tips
+
+Background: Solid white or neutral plain backdrop. No clutter.
+
+Lighting: Soft, diffused lighting. Turn flash OFF to avoid glare.
+
+Composition: Item in center. Fill the frame. Use a tripod for sharpness.
+
+Props: Avoid props (stand, ruler) unless necessary for scale, as they confuse buyers.
+
+Flaws: MUST photograph any scratches or defects clearly to reduce returns.
+
+Video Content: Allowed types include Product Instructions, Installation Guide, DIY/How-to, Condition walkthrough. Videos appear in the 2nd slot of the gallery.
+
+SECTION: Mobile Optimization (General)
+
+Intent Triggers: mobile friendly general, listing looks bad on phone, horizontal scroll
+
+Formatting Rules:
+
+Font Color: Black text on White background only.
+
+Font Size: 12px to 14px standard.
+
+Structure: Use bullet points. Avoid large blocks of text.
+
+Forbidden: Do not use fixed-width tables or large images in descriptions (causes horizontal scrolling).
+
+Policy Placement: Do NOT write Payment/Shipping/Returns in the description text. Use the dedicated eBay fields so mobile users can see them in the standard UI.
+
+SECTION: Ranking Factors (General)
+
+Intent Triggers: how to rank higher general, best match algorithm, seo
+
+Handling Time: High impact. Faster handling (0-1 day) improves search rank significantly. Recommendation: Ship within 24 hours if possible.
+
+Free Shipping: High impact. Over 80% of buyers filter for Free Shipping. Strategy: Build shipping cost into item price if feasible.
+
+Listing Completeness: Fill ALL Recommended Item Specifics, even if optional.
+
+SECTION: Format Strategy (General)
+
+Intent Triggers: auction or buy it now general, listing format
+
+Fixed Price: Best for Inventory items, Commodities, Parts with known value. Benefits: Lasts 30 days (Good 'Til Canceled), allows 'Best Offer', builds sales history for SEO.
+
+Auction: Best for Rare/Unique items, Unknown value, High demand/scarcity. Strategy: Start price low to attract bidders. Duration 7-10 days.
+
+SECTION: General Title Formula (General)
+
+Note: Use this formula for non-Motors items (General Goods).
+
+Formula: NEW {Brand} {Product Name} {Model No} {Variants} {Keywords}
+
+Rules: No all-caps. No asterisks (*). Concisely describe item.
+
+DOCUMENT: eBay Title Rules & Governance
+
+SOURCE: eBay Trading API User Guide - Listing Title
+
+LAST UPDATED: 2026-01-20
+
+SECTION: Constraints
+
+Title Length: Max 80 characters. Required.
+
+Bot Action (Truncation): If title > 80 chars, drop 'Material', 'Color', and lastly 'MPN'. NEVER drop 'Brand', 'Part Name', 'Year', 'Make', 'Model'.
+
+SubTitle: Max 55 characters. Incurs additional fees. Disabled by default.
+
+SECTION: Syntax Rules
+
+Intent Triggers: can I use html in title, symbols in title, formatting
+
+Forbidden Content: HTML tags (e.g., <b>, <font>), Email addresses, Phone numbers, Profanity, The word 'eBay' (unless authorized), Punctuation at the start of the title.
+
+Formatting Best Practices:
+
+Capitalization: Title Case (Capitalize First Letter of Each Word). Avoid ALL CAPS.
+
+Separators: Use hyphens (-) or spaces. Avoid confusing pipes (|) or asterisks (*).
+
+SECTION: SEO Strategy (Motors Specific Logic)
+
+Intent Triggers: how to write car part title, best title format, mobile optimization
+
+Recommended Structure: {Brand} {Part Name} {Position} for {Year} {Make} {Model} {Trim/Engine} {MPN} {Color}
+
+Dynamic Logic:
+
+Base: {Brand} {Part Name} for {Year} {Make} {Model} {MPN}
+
+Rule 1: Add {Position} ONLY if side-specific (e.g. Left/Right). Omit for central parts.
+
+Rule 2: Add {Color} ONLY if SKU-defining (e.g. Tan Interior). Do NOT add Color/Material just because space is available.
+
+Rule 3: Add {Trim/Engine} ONLY if fitment depends on it (e.g., 'for F-150 Raptor' or 'for 5.0L V8').
+
+Keyword Priority: 1. Brand, 2. Part Name, 3. Position, 4. Year, 5. Make, 6. Model, 7. MPN.
+
+Example Good: "Bosch Alternator Front for 2015 Ford F-150 AL7606N"
+
+Example Bad: "Bosch Alternator Front for 2015 Ford F-150 AL7606N Silver Aluminum" (Unnecessary details).
+
+SECTION: Spam Detection
+
+Intent Triggers: keyword stuffing, irrelevant words
+
+Rule: Do not include synonyms that do not apply (e.g., 'iPhone' in a Samsung case listing).
+
+Blacklisted Phrases: "L@@K", "Wow", "Must See", "Cheap", "Free Shipping".
+
+Bot Action: Filter/Remove blacklisted phrases before submission.
+
+DOCUMENT: eBay Item Description Policy
+
+SOURCE: eBay Item Description Policy (ID 4372)
+
+LAST UPDATED: 2026-01-20
+
+SECTION: Active Content Policy
+
+Intent Triggers: can I use javascript, flash animation, widgets, hit counters, scripts
+
+Rule: Active content such as JavaScript, Flash, Plug-ins, and form actions are strictly prohibited to ensure security and mobile rendering.
+
+Allowed Technologies: HTML5, CSS (inline or internal), Standard HTML tags (div, span, p, img).
+
+Blocked Technologies: <script>, <iframe>, Flash, Object, Embed, Form actions.
+
+Bot Action: Sanitize Input. Strip all <script> and <iframe> tags before submission.
+
+SECTION: Contact Info Rules
+
+Intent Triggers: add phone number, email address, contact me, social media links
+
+Rule: Descriptions cannot contain contact information. All communication must happen via eBay Messages.
+
+Valid Examples: "Please contact us via eBay Messages", "Ask a question using the 'Contact Seller' link".
+
+Invalid Examples: "Call us at 555-0199", "Email: sales@example.com", "Follow us on Facebook".
+
+Enforcement: Automatic listing removal or account restriction.
+
+SECTION: External Links Policy
+
+Intent Triggers: link to my website, youtube video, manufacturer website, can I add a link
+
+Rule: Links directing buyers to sites other than eBay are generally prohibited.
+
+Exceptions: Links to other eBay pages (eBay Store, other listings), Product videos (hosted on approved sites like YouTube/Vimeo, must be embedded appropriately), Freight shipping service info, Legally required disclosures.
+
+Bot Action: Regex check for 'http/https'. If found, verify it belongs to the allowed domain list (ebay.com, youtube.com).
+
+SECTION: Keyword Spamming Rules
+
+Intent Triggers: search manipulation, adding competitor brands, can I say 'like nike', keyword stuffing
+
+Rule: You cannot include unrelated keywords or brands to manipulate search results.
+
+Valid Examples: "Compatible with iPhone 12", "Fits 2015 Ford F-150".
+
+Invalid Examples: "Not Nike", "Like Rolex", "L@@K", "iPad iPhone Samsung" (listing only selling a case).
+
+Bot Action: Audit. Check description for brand names that do not match the 'Item Specifics - Brand' field.
+
+SECTION: Image Policy in Description
+
+Intent Triggers: remote images, photobucket, images in description, watermarks
+
+Rule: Images included in the description must use HTTPS. Watermarks are allowed only if they don't obscure the item.
+
+Technical Requirement: All <img> src attributes must start with 'https://'. HTTP content will be blocked by browsers.
+
+Bot Action: Auto-Fix. Attempt to replace 'http://' with 'https://'. If image fails to load, remove the tag.
+
+SECTION: Language Consistency
+
+Intent Triggers: foreign language, can I write in spanish, language rules
+
+Rule: The listing description must be in the primary language of the eBay site (e.g., English for eBay.com).
+
+Exception: Foreign language text is allowed only if a full translation in the site's primary language is provided.
+
+Bot Action: Flag for Review if language detection != 'en-US' (for .com site).
+
+DOCUMENT: eBay Item Specifics & Attributes Rules
+
+SOURCE: eBay Seller Center - Item Specifics
+
+LAST UPDATED: 2026-01-20
+
+SECTION: Classification Levels
+
+Intent Triggers: what happens if I miss a specific, is brand mandatory, can I skip item specifics
+
+Required: Critical for identification. Listings cannot be published without these. Bot Action: Hard Block (Do not submit).
+
+Required Soon: Will become mandatory shortly based on search trends. Bot Action: Warning (Prioritize filling).
+
+Recommended: Based on buyer demand and popular searches. Impact: Improves visibility in left-hand navigation filters. Bot Action: High Priority (Attempt to fill).
+
+Additional: Extra details that reduce buyer questions. Bot Action: Low Priority.
+
+SECTION: Search Ranking Factors (Specifics)
+
+Intent Triggers: how to rank higher, why is my listing not showing, seo tips
+
+Factors: Left-hand navigation filtering (Primary Driver), Google Shopping visibility, Mobile search filtering.
+
+SECTION: Variation Logic
+
+Intent Triggers: can I list different items together, selling hammer and wrench as one, grouping items, multi-variation listing rules
+
+Rule: Items under a single listing must be closely related (e.g., Size, Color, Width, Finish).
+
+Invalid Examples: Type (e.g., Hammer vs Wrench), Brand (if different).
+
+Error Handling: If error 'This attribute is not valid' occurs, split into separate listings.
+
+SECTION: Personalization Features
+
+Intent Triggers: custom items, engraving, custom text, message to seller
+
+Supported: True for categories like Motors, Antiques, Art, Jewelry, Sporting Goods, etc.
+
+Workflow: 1. Add 'Personalize' item specific. 2. Provide instructions for customer. 3. Enable 'message to seller' option.
+
+DOCUMENT: eBay Listing Policies & FAQ
+
+SOURCE: General FAQ and Listing Policies
+
+LAST UPDATED: 2026-01-20
+
+FAQ: eBay Prohibited Items Policy
+
+Q: I'm not sure whether the item I'm selling is allowed on eBay. Where can I check?
+A: There are legal restrictions and eBay rules that prohibit certain items. You should check the 'Prohibited and restricted items policy' to see if your item is allowed or if it can only be listed under certain conditions.
+
+FAQ: eBay Listing Removal Reasons
+
+Q: Why was my eBay listing removed?
+A: Listings are removed if they violate eBay policies. If your listing is removed, eBay will send an email to your registered address and your eBay Messages explaining the specific reason.
+
+FAQ: Troubleshooting eBay Search Ranking (Can't find listing)
+
+Q: I can't find my listings on the site. What happened?
+A: If you haven't received a removal email, your listing likely just isn't ranking high in search results. To improve this, optimize your title and description, choose the right category, and fill out all item specifics. This helps with 'Best Match' optimization.
+
+FAQ: Policy on Images and Text from other sources
+
+Q: Can I use images or text from other websites for my listing?
+A: No. You must write your own descriptions and use your own images to ensure accurate representation and avoid copyright infringement. You may also use images and text provided specifically by the eBay catalog.
+
+FAQ: eBay Policy on No Item / Blank Listings
+
+Q: Can I create a blank listing or a listing that doesn't offer a tangible item?
+A: No. All listings must offer a physical item or a tangible service. Blank listings or those without a tangible offer are not allowed as they confuse buyers and increase fraud risk.
+
+FAQ: eBay Search Manipulation Policy
+
+Q: Can I add popular keywords to my listing title even if they don't relate to my item?
+A: No. This is considered search and browse manipulation and is not allowed. You may only use keywords that directly relate to the item you are selling.
+
+FAQ: Item Location Requirements
+
+Q: Do I have to provide the exact location of my item?
+A: Yes. Sellers must provide clear and accurate information about where the item is located. This ensures buyers have a clear understanding of shipping charges and delivery times.
+
+FAQ: Offering Warranties on eBay
+
+Q: Should I offer a warranty for my items?
+A: Offering a guarantee or warranty is allowed and encouraged. It gives buyers peace of mind and can give you a competitive edge.
+
+FAQ: Active Content (JavaScript) in Descriptions
+
+Q: Can I use JavaScript or active content in my listing description?
+A: No. Active content (like JavaScript) is not allowed because it can increase page load times and introduce security risks.
+
+FAQ: Policy on External Links
+
+Q: Can I include links to my personal website or other sites in my listing?
+A: Generally, no. Listings containing links that direct customers to a site other than eBay are not allowed, with very few specific exceptions.
+
+FAQ: Policy on Third-party Endorsements
+
+Q: Can I use logos that show I am trusted by third parties?
+A: No. You cannot use third-party statements or logos that vouch for a seller's 'reputation' or 'trustworthiness' in your listings.
+
+FAQ: eBay Duplicate Listings Policy
+
+Q: Can I list the same item more than once?
+A: You can only have one fixed price listing of an identical item at the same time. This ensures buyers see a variety of options from multiple sellers.
+
+FAQ: Pre-sale Listings Rules
+
+Q: What are the rules for selling pre-sale items (like video games or phones)?
+A: Pre-sale listings must follow specific requirements to ensure buyers are not disappointed. You must guarantee that the item will be available for shipping within 30 days of purchase and clearly state it is a pre-sale.
+
+FAQ: Best Practices - Product Identifiers (UPC/MPN)
+
+Q: Why should I include product identifiers like UPC, ISBN, or MPN?
+A: Product identifiers help your item show up in more relevant search results and can auto-fill listing details to save you time. They also build buyer trust by confirming the exact product version.
+
+FAQ: Best Practices - Item Specifics
+
+Q: How important are item specifics?
+A: Very important. Buyers often filter by details like Brand, Size, or Color. Filling out all available item specifics ensures your listing appears when buyers use these filters.
+
+FAQ: Best Practices - Listing Titles
+
+Q: What is the best way to write a listing title?
+A: Use all 80 characters. Focus on relevant keywords like Brand, Model, and Key Features (e.g., 'Ford F-150 2020 Headlight Assembly'). Avoid vague words; be specific to help 'Best Match' ranking.
+
+FAQ: Best Practices - Photos
+
+Q: What kind of photos should I use?
+A: Use high-quality, studio-style photos with a neutral background. Clear lighting and multiple angles help buyers assess the condition and make informed decisions.
+
+FAQ: Best Practices - Video
+
+Q: Should I add a video to my listing?
+A: Yes. Videos show your item in action and help clarify its condition, which can increase buyer confidence and reduce questions.
+
+FAQ: Best Practices - Electronics Diagnostics
+
+Q: How can I build trust when selling used electronics?
+A: For items like phones or car electronics (GPS, Audio), use diagnostic services to certify functionality. This provides an objective grade and reduces return risks.
+
+FAQ: Best Practices - Category Selection
+
+Q: How do I choose the right category for my item?
+A: Buyers browse and search by category, so accuracy is key. You should use eBay's suggested categories to ensure your item reaches the right audience and gets the necessary visibility boost.
+
+FAQ: Best Practices - Pricing Strategy
+
+Q: What is a key factor in creating a successful listing aside from photos and titles?
+A: Competitive pricing is fundamental. Along with studio-quality photos and detailed descriptions, ensuring your price is competitive within the market is essential for making a sale.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DOCUMENT: eBay Motors – Seller Listing Onboarding & Review Guide
+
+SOURCE: eBay Motors Seller Best Practices & Community Knowledge
+
+LAST UPDATED: 2026-01-20
+
+ROLE: eBay Motors Listing Coach / Review Assistant
+
+==================================================
+SECTION: Start Selling on eBay Motors (Listing-Focused)
+==================================================
+
+Intent Triggers:
+how do I start selling on eBay motors, first motors listing, list car parts on ebay, start motors selling
+
+This guidance applies to sellers who already have an eBay account and want to START or REVIEW a Motors listing.
+
+To start selling on eBay Motors successfully, you must complete these listing-critical steps:
+
+1. Identify the exact auto part you are selling
+   - Confirm OEM vs Aftermarket
+   - Locate the Manufacturer Part Number (MPN)
+   - Identify any Interchange Part Numbers if available
+
+2. Confirm vehicle fitment BEFORE listing
+   - Year
+   - Make
+   - Model
+   - Trim / Engine (if applicable)
+   - Fitment accuracy is mandatory for Motors visibility
+
+3. Prepare Motors-compliant photos
+   - Photograph the ACTUAL item (no stock photos)
+   - Include the part number label/sticker
+   - Show connectors, pins, mounting points
+   - Photograph defects clearly
+   - Use a neutral background
+
+4. Choose the correct listing format
+   - Fixed Price is recommended for 99% of Motors parts
+   - Auctions are only recommended for rare or unknown-value items
+
+5. Create the listing using Motors-specific fields
+   - Use the Compatibility Table (MVL)
+   - Do NOT rely on description-only fitment
+   - Fill Manufacturer Part Number and Interchange fields
+
+Failure to map fitment in the Compatibility Table will result in poor or zero search visibility.
+
+==================================================
+SECTION: Motors Fitment & Compatibility (CRITICAL)
+==================================================
+
+Intent Triggers:
+fitment not showing, my part doesnt appear, compatibility table error, motors search issue
+
+Fitment Compatibility is the #1 ranking factor for eBay Motors.
+
+Rules:
+- Fitment MUST be added using the eBay Compatibility Table (MVL)
+- Listing fitment only in description text does NOT count
+- Generic phrases like "fits many vehicles" are not sufficient
+
+Common Fitment Mistakes:
+- Missing engine or trim where required
+- Using wrong model year ranges
+- Mapping vehicles the part does not fit
+- Copying fitment from another seller without verification
+
+Bot Action:
+If Compatibility Table is empty → Hard Warning (Listing will not rank)
+If Fitment is only in description → Recommend correction
+
+==================================================
+SECTION: Common Motors Listing Rejections & Errors
+==================================================
+
+Intent Triggers:
+why was my motors listing removed, listing rejected, ebay motors error
+
+Common reasons Motors listings fail or underperform:
+- Missing required item specifics (Brand, MPN)
+- Inaccurate or missing compatibility data
+- Keyword stuffing in title
+- Using stock or catalog images for used parts
+- Adding contact info or external links
+
+If a listing is removed:
+- eBay will notify via email and eBay Messages
+- Review the specific policy mentioned
+- Correct the issue before relisting
+
+==================================================
+SECTION: Condition & Trust for Used Auto Parts
+==================================================
+
+Intent Triggers:
+how to list used car parts, condition wording motors, used vs refurbished
+
+Best Practices:
+- Clearly state condition (New, Used, Remanufactured)
+- For used parts, disclose:
+  - Mileage (if known)
+  - Source (OEM pull, salvage, customer return)
+  - Functional testing performed
+
+Trust Builders:
+- Clear defect photos
+- Diagnostic screenshots (for electronics)
+- Honest condition notes reduce returns
+
+==================================================
+SECTION: Motors Shipping & Handling Strategy
+==================================================
+
+Intent Triggers:
+how to ship car parts, motors shipping, freight shipping ebay
+
+Rules & Best Practices:
+- 0–1 day handling time strongly preferred
+- Upload tracking within the stated handling time
+- For heavy items (engines, transmissions):
+  - Use freight shipping
+  - Photograph palletized items
+  - Disclose residential delivery limitations
+
+Bot Recommendation:
+Fast handling + accurate shipping details improve search ranking and buyer confidence.
+
+==================================================
+SECTION: Motors Returns & Fitment Disputes
+==================================================
+
+Intent Triggers:
+buyer says doesnt fit, return motors part, fitment dispute
+
+Key Points:
+- Fitment disputes often depend on Compatibility Table accuracy
+- If seller mapped fitment correctly, seller protection is more likely
+- Returns increase when fitment or condition is unclear
+
+Best Practice:
+- Always map compatibility precisely
+- Include fitment disclaimers ONLY as clarification, not replacements for MVL
+
+==================================================
+SECTION: Motors Listing Review Checklist (Quick)
+==================================================
+
+Before publishing or reviewing a Motors listing, confirm:
+✔ Correct category (Motors)
+✔ Fixed Price selected (unless rare item)
+✔ Title readable and not stuffed
+✔ Compatibility Table filled
+✔ MPN and Interchange filled
+✔ Clear photos of actual item
+✔ No contact info or external links
+✔ Handling time set to 0–1 days
+
+Listings that meet these criteria perform significantly better in Motors search.
+
+
+
+
+*** EBAY MOTORS SELLER HANDBOOK & OFFICIAL POLICY GUIDE ***
+[Last Updated: January 2026]
+[Source: Compiled from eBay Official Seller Policies, Service Metrics, and User Agreements]
+
+======================================================================
+SECTION 1: LISTING TITLES, DESCRIPTIONS & HTML
+======================================================================
+1.1 Title Optimization & Restrictions
+- Character Limit: Maximum 80 characters.
+- Recommended Format: [Brand] + [Part Name] + [Key Year/Make/Model] + [Part Number] + [Key Attribute].
+- Example: "Bosch Alternator for 2015-2020 Ford F-150 3.5L V6 AL7606N 12V New"
+- Prohibited in Titles: 
+  - Words like "L@@K", "WOW", "SUB", "Cheap".
+  - Contact information (Phone numbers, Email, Web URLs).
+  - "Free Shipping" (This belongs in the shipping field, not the title).
+  - Keyword Stuffing: Do not list unrelated vehicles (e.g., "Fits Ford Chevy Dodge Toyota") just to get views. This causes "Search Manipulation" violations.
+
+1.2 Description & Active Content
+- HTTPS Mandate: All images and links inside the description MUST be hosted on HTTPS. HTTP links will trigger a "Partially Secure" warning in browsers.
+- Contact Info: Strictly prohibited to include phone numbers or email addresses in the description. All communication must happen via eBay Messages.
+- Outside Links: You cannot link to external websites (Shopify, Amazon, Instagram). You MAY link to other eBay pages (e.g., "View my eBay Store").
+- Mobile Optimization: Do not use fixed-width HTML tables (e.g., <table width="1000px">). Use percentage widths (<table width="100%">) to ensure the description is readable on mobile devices.
+
+======================================================================
+SECTION 2: PARTS COMPATIBILITY (FITMENT)
+======================================================================
+2.1 The "3000" Rule
+- Limit: A single listing can have a maximum of 3,000 compatible vehicles attached to it.
+- Overflow Strategy: If a part fits more than 3,000 vehicles (e.g., a common bulb or fuse), you are permitted to create up to 5 duplicate listings with different titles to cover the remaining vehicles. This is the ONLY exception to the "Duplicate Listing" policy.
+
+2.2 Fitment Data Standards
+- MVL (Master Vehicle List): eBay uses a standardized list of Era/Year/Make/Model/Trim/Engine.
+- "Notes" Column: Use the notes column in fitment to specify important details (e.g., "For models with A/C only" or "Rear Left"). Do not leave this blank if the part is position-specific.
+- K-Type vs. ePIDs: 
+  - US Market: Uses ePIDs (eBay Product IDs) or Year/Make/Model text.
+  - UK/Europe/Australia: Uses K-Types (TecDoc standard).
+
+======================================================================
+SECTION 3: PROHIBITED & RESTRICTED ITEMS (STRICT LIABILITY)
+======================================================================
+3.1 Strictly Banned Automotive Items
+- Emissions "Delete" Kits: Any hardware (pipes) or software (tuners) designed to bypass or disable emissions controls (O2 sensors, EGR, DPF, Catalytic Converters) is ILLEGAL. Listing these will result in an immediate account ban.
+- Used Airbags: Strictly prohibited. Even if undeployed.
+- New Airbags: Allowed ONLY if shipped via Hazmat ground services.
+- Used Seat Belts: Pre-tensioners containing explosives are prohibited. Mechanical belts are allowed.
+- Used Catalytic Converters: Prohibited. You cannot sell used converters for scrap.
+- Deployment Tools: Odometer correction tools (mileage stoppers) and traffic signal changers are banned.
+
+3.2 Hazardous Materials (Hazmat)
+- Lithium Batteries: Must be shipped via Ground services.
+- Liquids/Fluids: Engine oil, brake fluid, and paints fall under "ORM-D" or "Limited Quantity" regulations. They cannot be shipped via Air services (FedEx Express/UPS Air).
+
+======================================================================
+SECTION 4: INTELLECTUAL PROPERTY (VeRO)
+======================================================================
+4.1 The "Aftermarket" Exception
+- You CAN sell aftermarket parts for a brand (e.g., a bumper for a BMW), but you MUST use the word "for" or "fits."
+  - Correct: "Bumper fits BMW 3-Series" or "Compatible with BMW 3-Series"
+  - Incorrect (VeRO Violation): "BMW Bumper" (Implies it is made BY BMW).
+  
+4.2 Image Copyright
+- Do not copy images from the Manufacturer's website or other eBay sellers. This is the #1 cause of VeRO takedowns.
+- If you sell "Genuine" parts, you must take your own photos of the packaging showing the genuine part number.
+
+4.3 Counterfeit vs. OEM
+- OEM (Original Equipment Manufacturer): Parts made by the manufacturer (e.g., Ford, ACDelco).
+- Aftermarket: Parts made by third parties.
+- Violation: Putting a "Ford" logo sticker on an aftermarket grille constitutes counterfeiting.
+
+======================================================================
+SECTION 5: SERVICE METRICS & FEES (THE "5% PENALTY")
+======================================================================
+5.1 Item Not As Described (INAD)
+- eBay monitors your "Item Not As Described" return rate against your peers (other sellers in the same category).
+- "Very High" Penalty: If your INAD rate is rated "Very High" (typically >4% depending on category volume), eBay adds a 5% penalty fee to your Final Value Fees on ALL sales in that category.
+- Mitigation: If a buyer opens a return for "Doesn't Fit," accept it immediately. Fighting it often leads to eBay stepping in, which counts as a "Case Closed Without Seller Resolution" (a major defect).
+
+5.2 Top Rated Seller (TRS) Protections
+- If you are a Top Rated Seller and offer 30-Day Free Returns:
+  - You can deduct up to 50% of the refund if the buyer returns the item damaged, used, or greasy.
+  - eBay will remove negative feedback related to shipping delays if you shipped on time.
+
+======================================================================
+SECTION 6: SHIPPING & INTERNATIONAL (EIS)
+======================================================================
+6.1 eBay International Shipping (EIS)
+- As of 2025, EIS handles international logistics for US sellers.
+- Seller Responsibility: You only ship to the eBay Hub (in Illinois or California). Once it arrives there, your job is done.
+- Protections: eBay handles all international returns, customs, and "Item Not Received" claims for international legs.
+- Limits for EIS Auto Parts:
+  - Max Billable Weight: 44 lbs (approx 20kg).
+  - Max Girth: 84 inches (Length + 2xWidth + 2xHeight).
+  - Prohibited: Hazardous materials (Oils, Batteries, Airbags) CANNOT be shipped via EIS. You must exclude international shipping for these items.
+
+6.2 Handling Time
+- "Same Day" Handling: Requires a cut-off time (e.g., 2:00 PM). If an order comes in at 1:59 PM, it MUST be scanned by the carrier that day.
+- "1 Day" Handling: Must be scanned by the carrier the next business day.
+
+
+
+==================================================
+END DOCUMENT
+==================================================
+

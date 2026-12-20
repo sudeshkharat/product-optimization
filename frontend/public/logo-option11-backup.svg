@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 48 48" fill="none">
+  <!-- Option 11 Backup: Fine 12-tooth filled gear + clean bold R -->
+  <!-- 12-tooth precision gear: outer r=22, inner r=19.5, tooth depth=2.5px -->
+  <polygon fill="url(#g11)" points="
+    45.9,22.1  45.9,25.9  43.4,25.7  41.7,32.2
+    43.9,33.3  42.0,36.6  40.0,35.2  35.2,40.0
+    36.6,42.0  33.3,43.9  32.2,41.7  25.7,43.4
+    25.9,45.9  22.1,45.9  22.3,43.4  15.8,41.7
+    14.7,43.9  11.4,42.0  12.8,40.0   8.0,35.2
+     6.0,36.6   4.1,33.3   6.3,32.2   4.6,25.7
+     2.1,25.9   2.1,22.1   4.6,22.3   6.3,15.8
+     4.1,14.7   6.0,11.4   8.0,12.8  12.8, 8.0
+    11.4, 6.0  14.7, 4.1  15.8, 6.3  22.3, 4.6
+    22.1, 2.1  25.9, 2.1  25.7, 4.6  32.2, 6.3
+    33.3, 4.1  36.6, 6.0  35.2, 8.0  40.0,12.8
+    42.0,11.4  43.9,14.7  41.7,15.8  43.4,22.3"/>
+  <!-- Dark inner hub for depth -->
+  <circle cx="24" cy="24" r="16" fill="rgba(5,15,55,0.45)"/>
+  <circle cx="24" cy="24" r="16" stroke="rgba(255,255,255,0.14)" stroke-width="0.8" fill="none"/>
+  <!-- Bold clean R -->
+  <text x="25" y="32" text-anchor="middle" fill="white"
+        font-size="24" font-weight="900"
+        font-family="Segoe UI, system-ui, sans-serif">R</text>
+  <defs>
+    <linearGradient id="g11" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+</svg>

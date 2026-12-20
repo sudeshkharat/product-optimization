@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="60%">
+      <stop offset="0%"  stop-color="#0e2040"/>
+      <stop offset="100%" stop-color="#050d1c"/>
+    </radialGradient>
+    <linearGradient id="rng" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%"   stop-color="#cce6ff"/>
+      <stop offset="22%"  stop-color="#50a8f0"/>
+      <stop offset="50%"  stop-color="#103880"/>
+      <stop offset="78%"  stop-color="#48a0e8"/>
+      <stop offset="100%" stop-color="#c0deff"/>
+    </linearGradient>
+    <filter id="halo" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="rlglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tipglow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ndlglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="ai" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#38c0ff"/>
+      <stop offset="100%" stop-color="#80dcff"/>
+    </linearGradient>
+    <!-- tagline arc path -->
+    <path id="tl" d="M 33,166 A 67,67 0 0,0 167,166"/>
+    <clipPath id="cc"><circle cx="100" cy="100" r="87"/></clipPath>
+  </defs>
+
+  <!-- outer halo -->
+  <circle cx="100" cy="100" r="97" fill="none"
+    stroke="#1840b0" stroke-width="2" opacity="0.25" filter="url(#halo)"/>
+  <!-- metallic ring -->
+  <circle cx="100" cy="100" r="93" fill="none" stroke="url(#rng)" stroke-width="7.5"/>
+  <!-- inner shadow -->
+  <circle cx="100" cy="100" r="89.5" fill="none" stroke="#050d1c" stroke-width="2.5" opacity="0.8"/>
+  <!-- dark fill -->
+  <circle cx="100" cy="100" r="88" fill="url(#bg)"/>
+
+  <!--
+    SPEEDOMETER  gauge-center=(100,88)  r=55
+    α measured clockwise from 12 o'clock.
+    point(α) = (100 + 55·sin α,  88 − 55·cos α)
+    Start α=225° → (61.1, 126.9)   End α=135° → (138.9, 126.9)
+    Needle at 65% → α=40.5°       Redline 80% → α=81° → (154.3, 79.4)
+  -->
+
+  <!-- track: full 270° clockwise, large-arc -->
+  <path d="M 61.1,126.9 A 55,55 0 1,1 138.9,126.9"
+    fill="none" stroke="#182e58" stroke-width="8.5" stroke-linecap="round"/>
+
+  <!-- performance zone 0–65%: bright blue on track -->
+  <!-- end at α=40.5°: (135.7, 46.2)  175.5° clockwise small-arc -->
+  <path d="M 61.1,126.9 A 55,55 0 0,1 135.7,46.2"
+    fill="none" stroke="#1460b8" stroke-width="8.5" stroke-linecap="round"/>
+  <!-- thin bright highlight on zone -->
+  <path d="M 61.1,126.9 A 55,55 0 0,1 135.7,46.2"
+    fill="none" stroke="#38a8ff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- redline 80–100%: orange, 54° clockwise small-arc -->
+  <path d="M 154.3,79.4 A 55,55 0 0,1 138.9,126.9"
+    fill="none" stroke="#e04818" stroke-width="8.5" stroke-linecap="round"
+    filter="url(#rlglow)" opacity="0.92"/>
+
+  <!-- tick marks (translate to gauge center, then rotate) -->
+  <g transform="translate(100,88)" stroke-linecap="round">
+    <!-- 7 major ticks at every 45° along the 270° arc (225°…135° cw) -->
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#2858a0" stroke-width="2"   transform="rotate(225)"/>
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#2858a0" stroke-width="2"   transform="rotate(270)"/>
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#2858a0" stroke-width="2"   transform="rotate(315)"/>
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#4878c0" stroke-width="2.5" transform="rotate(360)"/>
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#2858a0" stroke-width="2"   transform="rotate(45)"/>
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#b03808" stroke-width="2"   transform="rotate(90)"/>
+    <line x1="0" y1="-46" x2="0" y2="-55" stroke="#b03808" stroke-width="2"   transform="rotate(135)"/>
+    <!-- 6 minor ticks -->
+    <line x1="0" y1="-50" x2="0" y2="-55" stroke="#1a3460" stroke-width="1.2" transform="rotate(247.5)"/>
+    <line x1="0" y1="-50" x2="0" y2="-55" stroke="#1a3460" stroke-width="1.2" transform="rotate(292.5)"/>
+    <line x1="0" y1="-50" x2="0" y2="-55" stroke="#1a3460" stroke-width="1.2" transform="rotate(337.5)"/>
+    <line x1="0" y1="-50" x2="0" y2="-55" stroke="#1a3460" stroke-width="1.2" transform="rotate(22.5)"/>
+    <line x1="0" y1="-50" x2="0" y2="-55" stroke="#1a3460" stroke-width="1.2" transform="rotate(67.5)"/>
+    <line x1="0" y1="-50" x2="0" y2="-55" stroke="#1a3460" stroke-width="1.2" transform="rotate(112.5)"/>
+  </g>
+
+  <!-- needle: rotate 40.5° around gauge center (100,88) -->
+  <g transform="translate(100,88) rotate(40.5)">
+    <polygon points="0,-50 -3,9 3,9"   fill="#38a0ff" opacity="0.2" filter="url(#ndlglow)"/>
+    <polygon points="0,-50 -1.8,9 1.8,9" fill="white"   opacity="0.96"/>
+    <!-- hub rings -->
+    <circle cx="0" cy="0" r="8"   fill="#060f1e"/>
+    <circle cx="0" cy="0" r="5.5" fill="#102240"/>
+    <circle cx="0" cy="0" r="3.5" fill="#1a4888"/>
+    <circle cx="0" cy="0" r="1.5" fill="white" opacity="0.65"/>
+  </g>
+
+  <!-- needle tip glow (world coords at α=40.5°, r≈50 from center) -->
+  <!-- tip ≈ (100+50·sin40.5°, 88−50·cos40.5°) = (132.5, 50) -->
+  <circle cx="132" cy="50" r="6"   fill="#38c0ff" opacity="0.4" filter="url(#tipglow)"/>
+  <circle cx="132" cy="50" r="2.5" fill="#90e0ff" opacity="0.92"/>
+
+  <!-- "RevBoost AI" -->
+  <text x="100" y="152" text-anchor="middle"
+    font-family="'Segoe UI',system-ui,-apple-system,Arial,sans-serif"
+    font-weight="700" font-size="19" letter-spacing="0.2">
+    <tspan fill="white">RevBoost</tspan><tspan fill="url(#ai)" dx="3" font-size="16"> AI</tspan>
+  </text>
+
+  <!-- curved tagline -->
+  <text font-family="'Segoe UI',system-ui,Arial,sans-serif"
+    font-size="5.5" fill="#2e5888" letter-spacing="1.4" font-weight="500">
+    <textPath href="#tl" startOffset="50%" text-anchor="middle">
+      REV YOUR LISTINGS · BOOST YOUR SALES
+    </textPath>
+  </text>
+
+  <!-- sparkle -->
+  <g transform="translate(154,164)" opacity="0.35">
+    <path d="M0,-3.5 L0.6,-0.6 L3.5,0 L0.6,0.6 L0,3.5 L-0.6,0.6 L-3.5,0 L-0.6,-0.6 Z" fill="#38c0ff"/>
+  </g>
+</svg>

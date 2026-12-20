@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RevBoost AI — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
+
+/* ── Layout: 50/50 split ── */
+.page { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
+
+/* ════════════════════════════
+   LEFT — White features panel
+════════════════════════════ */
+.left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 44px 28px;
+  overflow: hidden;
+}
+
+.left-bg {
+  position: absolute; inset: 0;
+  background-color: #05091a;
+  background-image: url('brake-hero.png');
+  background-size: cover;
+  background-position: center 25%;
+}
+
+.left-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5,9,26,0.75) 0%,
+    rgba(5,9,26,0.55) 40%,
+    rgba(5,9,26,0.85) 100%
+  );
+}
+
+
+.left-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+
+/* Logo */
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 32px; width: fit-content; }
+
+.logo-icon { width: 36px; height: 36px; flex-shrink: 0; }
+
+.logo-wordmark { display: flex; align-items: baseline; }
+.logo-rev, .logo-boost { font-size: 17px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: -0.3px; }
+.logo-ai {
+  font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.3px; margin-left: 4px;
+  background: linear-gradient(90deg, #2563EB, #06B6D4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* Main headline area */
+.left-eyebrow {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+  color: #60A5FA; margin-bottom: 10px;
+}
+
+.left-headline {
+  font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; color: #fff;
+  letter-spacing: -1.4px; line-height: 1.1; margin-bottom: 10px;
+}
+
+.left-headline .accent {
+  background: linear-gradient(90deg, #60A5FA, #06B6D4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.left-sub {
+  font-size: 15px; color: rgba(255,255,255,0.52); line-height: 1.65; margin-bottom: 24px; max-width: 420px;
+}
+
+/* Feature grid */
+.feat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+  max-width: 620px;
+}
+
+.feat-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  padding: 13px 16px;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.feat-card:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(96,165,250,0.30);
+}
+
+.feat-card-icon {
+  width: 32px; height: 32px;
+  background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px;
+}
+.feat-card-icon svg { color: #60A5FA; }
+
+.feat-card-title { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.95); margin-bottom: 5px; }
+.feat-card-desc { font-size: 13px; color: rgba(255,255,255,0.52); line-height: 1.55; }
+
+/* Score row */
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin-top: auto;
+}
+
+.score-block {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px; padding: 11px 18px;
+  flex: 1; backdrop-filter: blur(8px);
+}
+
+.sb-num-wrap { text-align: center; min-width: 52px; }
+.sb-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px; }
+.sb-num { font-size: 30px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+.sb-unit { font-size: 11px; color: rgba(255,255,255,0.30); font-weight: 500; }
+
+.sb-before .sb-label { color: #F87171; }
+.sb-before .sb-num  { color: #EF4444; }
+.sb-after  .sb-label { color: #34D399; }
+.sb-after  .sb-num  { color: #10B981; }
+
+.sb-divider { flex: 1; }
+.sb-divider-line { height: 1px; background: #E2E8F0; }
+
+.sb-arrow-wrap { text-align: center; }
+.sb-arrow { font-size: 18px; color: rgba(255,255,255,0.25); display: block; margin-bottom: 2px; }
+.sb-arrow-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.5px;
+  color: #fff; background: #2563EB;
+  padding: 2px 7px; border-radius: 20px; white-space: nowrap;
+}
+
+.score-tag {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px; padding: 11px 16px;
+  text-align: center; backdrop-filter: blur(8px);
+}
+.score-tag-pts {
+  font-size: 24px; font-weight: 900; letter-spacing: -0.8px;
+  background: linear-gradient(90deg, #60A5FA, #34D399);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.score-tag-label { font-size: 11px; color: rgba(255,255,255,0.35); font-weight: 500; margin-top: 3px; }
+
+/* ════════════════════════════
+   RIGHT — Form panel
+════════════════════════════ */
+.right {
+  background: #F8FAFC;
+  border-left: 1px solid #E2E8F0;
+  display: flex; flex-direction: column;
+}
+
+.form-wrap {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 36px 44px; overflow-y: auto;
+}
+
+.form-inner { width: 100%; max-width: 360px; }
+
+#signup-view, #signin-view { display: none; }
+#signup-view.active, #signin-view.active { display: block; }
+
+.form-heading { font-size: 28px; font-weight: 800; color: #0F172A; letter-spacing: -0.8px; margin-bottom: 7px; }
+.form-sub { font-size: 15px; color: #94A3B8; margin-bottom: 28px; line-height: 1.55; }
+
+/* Google btn */
+.sso-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px; border-radius: 10px;
+  font-size: 15px; font-weight: 500; cursor: pointer; font-family: inherit;
+  border: 1.5px solid #E2E8F0; background: #fff; color: #334155;
+  margin-bottom: 20px; transition: all 0.15s;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.06);
+}
+.sso-btn:hover { background: #F1F5F9; border-color: #CBD5E1; box-shadow: 0 2px 8px rgba(15,23,42,0.09); }
+
+/* Divider */
+.divider { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.div-line { flex: 1; height: 1px; background: #E2E8F0; }
+.div-text { font-size: 11.5px; color: #CBD5E1; font-weight: 500; }
+
+/* Fields */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 7px; }
+.field input {
+  width: 100%; padding: 13px 15px;
+  background: #fff; border: 1.5px solid #E2E8F0;
+  border-radius: 10px; font-size: 15px; color: #0F172A;
+  font-family: inherit; outline: none; transition: all 0.15s;
+}
+.field input::placeholder { color: #CBD5E1; }
+.field input:focus { border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59,130,246,0.10); }
+
+.field-row { display: flex; justify-content: flex-end; margin-top: -4px; margin-bottom: 14px; }
+.forgot { font-size: 12px; color: #3B82F6; font-weight: 500; text-decoration: none; }
+.forgot:hover { text-decoration: underline; }
+
+/* Submit */
+.submit {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%);
+  color: #fff; border: none; border-radius: 10px;
+  font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: all 0.15s; box-shadow: 0 4px 18px rgba(37,99,235,0.30);
+  margin-top: 6px; margin-bottom: 20px; letter-spacing: -0.1px;
+}
+.submit:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 6px 22px rgba(37,99,235,0.36); }
+.submit:active { transform: translateY(0); }
+
+.toggle-text { text-align: center; font-size: 14.5px; color: #94A3B8; }
+.toggle-text a { color: #2563EB; font-weight: 600; text-decoration: none; }
+.toggle-text a:hover { text-decoration: underline; }
+
+.right-footer {
+  padding: 12px 32px 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border-top: 1px solid #E2E8F0;
+}
+.rf-item { font-size: 11px; color: #CBD5E1; display: flex; align-items: center; gap: 4px; font-weight: 500; }
+.rf-ck { color: #10B981; }
+
+/* Responsive */
+@media(max-width:860px){
+  html,body{overflow:auto}
+  .page{grid-template-columns:1fr;height:auto}
+  .left{padding:36px 28px;min-height:auto}
+  .left-img-accent{display:none}
+  .feat-grid{grid-template-columns:1fr}
+  .right{border-left:none;border-top:1px solid #E2E8F0}
+  .form-wrap{padding:36px 28px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ LEFT — Image + features ═══ -->
+  <div class="left">
+    <div class="left-bg"></div>
+    <div class="left-overlay"></div>
+    <div class="left-content">
+
+      <!-- Logo -->
+      <a href="landing.html" class="logo">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="9" fill="url(#g1)"/>
+          <circle cx="9"  cy="25" r="2.2" fill="rgba(255,255,255,0.95)"/>
+          <circle cx="18" cy="17" r="2.2" fill="rgba(255,255,255,0.95)"/>
+          <circle cx="27" cy="11" r="2.2" fill="rgba(255,255,255,0.95)"/>
+          <line x1="9"  y1="25" x2="18" y2="17" stroke="rgba(255,255,255,0.50)" stroke-width="1.4"/>
+          <line x1="18" y1="17" x2="27" y2="11" stroke="rgba(255,255,255,0.50)" stroke-width="1.4"/>
+          <polyline points="24,9 27,11 25.5,14.5" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#06B6D4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="logo-wordmark">
+          <span class="logo-rev">Rev</span><span class="logo-boost">boost</span><span class="logo-ai">AI</span>
+        </div>
+      </a>
+
+      <!-- Headline -->
+      <div class="left-eyebrow">eBay Motors · Listing Intelligence</div>
+      <h1 class="left-headline">Fix your listings.<br/><span class="accent">Rank higher.</span><br/>Sell more.</h1>
+      <p class="left-sub">Paste any eBay Motors listing URL and get a full AI audit — stronger title, complete specs, competitor gap analysis — in under 60 seconds.</p>
+
+      <!-- Feature cards -->
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-card-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <div class="feat-card-title">AI Title Rewriter</div>
+          <div class="feat-card-desc">Keyword-rich 80-char titles built for eBay's search algorithm</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-card-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <div class="feat-card-title">Spec Enrichment</div>
+          <div class="feat-card-desc">Auto-fills OEM numbers, brand, part no. and all item specifics</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-card-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </div>
+          <div class="feat-card-title">Competitor Benchmark</div>
+          <div class="feat-card-desc">See how you rank vs. top sellers on price, title, and specs</div>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-card-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="feat-card-title">Listing Score Report</div>
+          <div class="feat-card-desc">0–100 audit with exact fixes — know what to improve before you publish</div>
+        </div>
+      </div>
+
+      <!-- Score proof -->
+      <div class="score-row">
+        <div class="score-block">
+          <div class="sb-num-wrap sb-before">
+            <div class="sb-label">Before</div>
+            <div class="sb-num">42</div>
+            <div class="sb-unit">/100</div>
+          </div>
+          <div class="sb-divider">
+            <div class="sb-divider-line"></div>
+            <div class="sb-arrow-wrap" style="margin-top:6px">
+              <span class="sb-arrow">→</span>
+              <span class="sb-arrow-label">AI Fixed · 45s</span>
+            </div>
+          </div>
+          <div class="sb-num-wrap sb-after">
+            <div class="sb-label">After</div>
+            <div class="sb-num">94</div>
+            <div class="sb-unit">/100</div>
+          </div>
+        </div>
+        <div class="score-tag">
+          <div class="score-tag-pts">+52 pts</div>
+          <div class="score-tag-label">in 45 seconds</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ RIGHT — Form ═══ -->
+  <div class="right">
+    <div class="form-wrap">
+      <div class="form-inner">
+
+        <!-- SIGN UP -->
+        <div id="signup-view" class="active">
+          <h2 class="form-heading">Create your account</h2>
+          <p class="form-sub">Start optimizing your eBay Motors listings — free.</p>
+
+          <button class="sso-btn">
+            <svg width="17" height="17" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.2l6.7-6.7C35.6 2.2 30.1 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6.1C12.4 13 17.8 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.6 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.2-10.1 7.2-17z"/>
+              <path fill="#FBBC05" d="M10.4 28.6A14.8 14.8 0 019.5 24c0-1.6.3-3.2.8-4.6l-7.8-6.1A23.8 23.8 0 000 24c0 3.9.9 7.5 2.6 10.7l7.8-6.1z"/>
+              <path fill="#34A853" d="M24 48c6.1 0 11.2-2 14.9-5.4l-7.5-5.8c-2 1.4-4.6 2.2-7.4 2.2-6.2 0-11.5-4.2-13.4-9.8l-7.8 6c3.9 7.7 11.9 12.8 21.2 12.8z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <div class="divider"><div class="div-line"></div><span class="div-text">or</span><div class="div-line"></div></div>
+
+          <div class="field"><label>Full name</label><input type="text" placeholder="John Doe"/></div>
+          <div class="field"><label>Email address</label><input type="email" placeholder="john@example.com"/></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Create a password"/></div>
+
+          <button class="submit">Create Account →</button>
+          <p class="toggle-text">Already have an account? <a href="#" onclick="switchTo('signin');return false;">Sign in</a></p>
+        </div>
+
+        <!-- SIGN IN -->
+        <div id="signin-view">
+          <h2 class="form-heading">Welcome back.</h2>
+          <p class="form-sub">Sign in to your RevBoost AI account.</p>
+
+          <button class="sso-btn">
+            <svg width="17" height="17" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.2l6.7-6.7C35.6 2.2 30.1 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6.1C12.4 13 17.8 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.6 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.2-10.1 7.2-17z"/>
+              <path fill="#FBBC05" d="M10.4 28.6A14.8 14.8 0 019.5 24c0-1.6.3-3.2.8-4.6l-7.8-6.1A23.8 23.8 0 000 24c0 3.9.9 7.5 2.6 10.7l7.8-6.1z"/>
+              <path fill="#34A853" d="M24 48c6.1 0 11.2-2 14.9-5.4l-7.5-5.8c-2 1.4-4.6 2.2-7.4 2.2-6.2 0-11.5-4.2-13.4-9.8l-7.8 6c3.9 7.7 11.9 12.8 21.2 12.8z"/>
+            </svg>
+            Continue with Google
+          </button>
+
+          <div class="divider"><div class="div-line"></div><span class="div-text">or</span><div class="div-line"></div></div>
+
+          <div class="field"><label>Email address</label><input type="email" placeholder="john@example.com"/></div>
+          <div class="field"><label>Password</label><input type="password" placeholder="Your password"/></div>
+          <div class="field-row"><a href="#" class="forgot">Forgot password?</a></div>
+
+          <button class="submit">Sign In →</button>
+          <p class="toggle-text">Don't have an account? <a href="#" onclick="switchTo('signup');return false;">Sign up free</a></p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="right-footer">
+      <span class="rf-item"><span class="rf-ck">✓</span> 2 listings/day free</span>
+      <span class="rf-item"><span class="rf-ck">✓</span> eBay Motors only</span>
+      <span class="rf-item"><span class="rf-ck">✓</span> No card required</span>
+    </div>
+  </div>
+
+</div>
+<script>
+function switchTo(mode){
+  document.getElementById('signup-view').classList.remove('active');
+  document.getElementById('signin-view').classList.remove('active');
+  document.getElementById(mode+'-view').classList.add('active');
+}
+</script>
+</body>
+</html>
