@@ -12,7 +12,7 @@ COPY app/ ./app/
 # Copy data files (parquet + FAISS index)
 COPY data/cat_df.parquet               ./data/cat_df.parquet
 COPY data/fitnext_recommended_only.parquet ./data/fitnext_recommended_only.parquet
-COPY data/ebay_category_index_google/  ./data/ebay_category_index_google/
+COPY data/ebay_category_index_small/   ./data/ebay_category_index_small/
 
 EXPOSE 8000
 

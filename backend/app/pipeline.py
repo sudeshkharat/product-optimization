@@ -1116,14 +1116,18 @@ def audit_and_clean(main_dict: dict, python_score: dict, llm, cat_results: dict 
 # ══════════════════════════════════════════════════════════════════════════════
 
 def _normalize_text(text: str) -> str:
-    return re.sub(r"[\s\-]", "", str(text).lower())
+    # Remove spaces, hyphens and dots so "958.505.682.11" matches "95850568211"
+    return re.sub(r"[\s\-\.]", "", str(text).lower())
 
 
 # ── Compiled once at module load — used by _clean_markdown ───────────────────
 # Lines matching this regex are discarded regardless of length.
 _JUNK_LINE_RE = re.compile(
     r"copyright|©|all rights reserved|registered office"
-    r"|\+?[\d][\d\s\-\(\)\.]{8,}"                         # phone numbers
+    # Phone numbers: "+49 123 456789" or "877-923-1700".
+    # Plain long numbers are NOT matched, because they can be OEM part numbers.
+    r"|\+\d[\d\s\-\(\)\.]{8,}"
+    r"|(?<![\w\-\.])\(?\d{3}\)?[\s\-\.]\d{3}[\s\-\.]\d{4}(?![\w\-])"
     r"|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b"
     r"|\b(?:visa|mastercard|maestro|amex|paypal|stripe|klarna|diners)\b"
     r"|\b(?:add to cart|add to basket|buy now|checkout|wishlist|sign in|register|log in)\b"
@@ -1199,6 +1203,14 @@ _SPEC_SIGNAL_RE = re.compile(
 )
 
 
+def _is_table_row(line: str) -> bool:
+    """True for a table row with a label and a value, e.g. "| Offset | ET39 |"."""
+    if not line.startswith("|"):
+        return False
+    cells = [c for c in line.split("|") if c.strip()]
+    return len(cells) >= 2
+
+
 def _clean_markdown(text: str) -> str:
     """
     Smart spec-focused cleaner — removes UI/nav/payment/logistics boilerplate and
@@ -1210,7 +1222,7 @@ def _clean_markdown(text: str) -> str:
       2. Strip markdown links, bold, heading markers.
       3. Hard-discard lines matching _JUNK_LINE_RE (phone, payment, logistics, company).
       4. Keep short lines (<= 14 chars) unconditionally — they are labels or single values.
-      5. For longer lines: require at least one _SPEC_SIGNAL_RE match.
+      5. For longer lines: keep table rows, others need a _SPEC_SIGNAL_RE match.
       6. Intra-document deduplication.
     """
     # Step 0: Preserve table structure (convert HTML tables to markdown)
@@ -1252,7 +1264,7 @@ def _clean_markdown(text: str) -> str:
 
         if not line or len(line) < 3:
             continue
-        if re.fullmatch(r"[-=|]{3,}", line):            # separator rows
+        if re.fullmatch(r"[-=|:\s]{3,}", line):         # separator rows
             continue
         if "http://" in line or "https://" in line:
             continue
@@ -1261,9 +1273,10 @@ def _clean_markdown(text: str) -> str:
         if _JUNK_LINE_RE.search(line):
             continue
 
-        # For lines longer than 14 chars, require a spec signal
+        # Table rows are always kept — this is where most spec values are.
+        # For other lines longer than 14 chars, require a spec signal
         # (short lines = single-word labels or values like "Plastic", "Front Bumper")
-        if len(line) > 14 and not _SPEC_SIGNAL_RE.search(line):
+        if len(line) > 14 and not _is_table_row(line) and not _SPEC_SIGNAL_RE.search(line):
             continue
 
         # Intra-document deduplication
@@ -1279,7 +1292,7 @@ def _clean_markdown(text: str) -> str:
 _AUTO_SPEC_TERMS = frozenset({
     # Wheels / alloys
     "offset", "bolt pattern", "pcd", "spoke", "rim diameter",
-    "wheel diameter", "wheel width", "wheel size", "stud", "et",
+    "wheel diameter", "wheel width", "wheel size", "stud",
     # Brakes
     "rotor diameter", "pad thickness", "brake disc", "caliper", "brake pad",
     # Suspension / steering
@@ -1301,6 +1314,12 @@ _AUTO_SPEC_TERMS = frozenset({
     "weight", "dimensions", "material", "finish",
 })
 
+# Matches the terms above as whole words only (plural "s" is also allowed)
+_AUTO_SPEC_TERMS_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(t) for t in sorted(_AUTO_SPEC_TERMS)) + r")s?\b",
+    re.IGNORECASE,
+)
+
 
 def _matches_identifiers(content: str, url: str, mpn_list: list, brand_list: list) -> "str | None":
     """
@@ -1320,11 +1339,11 @@ def _matches_identifiers(content: str, url: str, mpn_list: list, brand_list: lis
     # omit the MPN from text even when it's embedded in the URL slug.
     mpn_ok   = (not mpn_list) or any(
         _normalize_text(m) in text or _normalize_text(m) in url_text
-        for m in mpn_list
+        for m in mpn_list if m
     )
     brand_ok = (not brand_list) or any(
         _normalize_text(b) in text or _normalize_text(b) in url_text
-        for b in brand_list
+        for b in brand_list if b
     )
     # Tier 1 — ground truth: specs are for this specific part number.
     # mpn_ok is True when mpn_list is empty (callers already guard against that case).
@@ -1333,7 +1352,9 @@ def _matches_identifiers(content: str, url: str, mpn_list: list, brand_list: lis
     # Tier 2 — brand present + technical automotive spec language on the page.
     # Handles part databases indexed by vehicle fitment (wheels, filters, gaskets,
     # body panels) rather than by MPN — valid for any automotive part type.
-    if brand_ok and any(term in text for term in _AUTO_SPEC_TERMS):
+    # brand_list is empty for aftermarket parts, so the brand cannot be checked
+    # there — in that case only MPN-confirmed pages are accepted.
+    if brand_list and brand_ok and _AUTO_SPEC_TERMS_RE.search(content):
         return "brand_specs_match"
     return None
 
@@ -1512,31 +1533,26 @@ def fourth_duckduckgo_search(llm_output: dict, is_oem: bool = False) -> list:
     brand_list = llm_output.get("brand_list", []) if is_oem else []
 
     try:
-        ddg = DuckDuckGoSearchResults()
+        ddg = DuckDuckGoSearchResults(output_format="list")
         query = llm_output.get("search_query", "")
         # Simplify query for DuckDuckGo (remove "item specs" etc)
         query = re.sub(r'\b(?:item\s+specs?|product\s+(?:descriptions?|specifications?))\b', "", query, flags=re.IGNORECASE).strip()
         if not query:
             return []
 
-        # DuckDuckGo returns results as plain text; split on result boundaries
-        raw_results = ddg.run(query)
+        # Each result is a dict with "snippet", "title" and "link"
+        results = ddg.run(query)
         docs = []
 
-        # Parse DuckDuckGo's text format: snippets separated by blank lines or [1], [2], etc.
-        # Each result looks like: "[1] Title\nURL\nSnippet text"
-        for snippet in re.split(r'\n\[?\d+\]?\n', raw_results):
-            if not snippet.strip():
-                continue
-            lines = snippet.strip().split('\n')
-            if len(lines) < 2:
-                continue
-            # First line is title, second is URL
-            title = lines[0].strip()
-            url = lines[1].strip() if len(lines) > 1 else ""
-            content = '\n'.join(lines[2:]) if len(lines) > 2 else snippet
+        for item in results:
+            title   = item.get("title", "")
+            url     = item.get("link", "")
+            content = item.get("snippet", "")
 
-            if not url or not url.startswith('http'):
+            if not url.startswith("http"):
+                continue
+            # Skip eBay listings, same as in _tavily_search
+            if re.search(r"ebay\.[a-z.]+/(?:itm|p)/", url):
                 continue
 
             # Apply same MPN filter as Tavily
@@ -1546,17 +1562,20 @@ def fourth_duckduckgo_search(llm_output: dict, is_oem: bool = False) -> list:
                                                for b in brand_list)
 
             # Tier-1: MPN + brand
-            if mpn_ok and brand_ok:
+            # A snippet is one short line, so it is used as it is (no page cleaning)
+            if mpn_ok and brand_ok and content.strip():
                 docs.append({
                     "url": url,
                     "title": title,
-                    "markdown": _clean_markdown(content),
+                    "markdown": content,
                     "mpn_confirmed": True,
                     "confidence_tier": "mpn_confirmed",
                 })
         return docs
     except Exception as e:
-        # If DuckDuckGo fails, return empty (fall back to tier-2)
+        # If DuckDuckGo fails, log it and continue with the Tavily results
+        import logging
+        logging.getLogger(__name__).warning("DuckDuckGo search error: %s", e)
         return []
 
 
@@ -2143,9 +2162,11 @@ def fill_missing_specs(main_dict: dict, docs: list, aspect_df: pd.DataFrame, llm
             # Drop None AND empty values ([], "", {}) — LLM returns these when it
             # can't find a value; storing them pollutes item_specs and fools
             # downstream consumers into treating the field as filled
+            # Only accept fields that were missing, so the LLM can never
+            # overwrite a value the seller already filled.
             found_clean = {
                 k: v for k, v in found.items()
-                if v is not None and (not isinstance(v, (list, str, dict)) or len(v) > 0)
+                if k in missing and v is not None and (not isinstance(v, (list, str, dict)) or len(v) > 0)
             }
             if found_clean:
                 main_dict.get("item_specs", {}).update(found_clean)
@@ -2344,9 +2365,14 @@ def _extract_from_title(title: str) -> dict:
             y2f = ("19" if y2 >= 60 else "20") + str(y2).zfill(2)
             found["Year"] = f"{y1f}-{y2f}"
         else:
-            m3 = re.search(r'\b((?:19|20)\d{2})\b', title)
-            if m3:
-                found["Year"] = m3.group(1)
+            years = [int(y) for y in re.findall(r'\b((?:19|20)\d{2})\b', title)]
+            if years:
+                first, last = min(years), max(years)
+                # Years listed one by one: "2006 2007 2008" -> "2006-2008"
+                if last > first and set(years) == set(range(first, last + 1)):
+                    found["Year"] = f"{first}-{last}"
+                else:
+                    found["Year"] = str(years[0])
 
     # Make
     for make in _COMMON_MAKES:
@@ -2385,15 +2411,25 @@ def _extract_from_title(title: str) -> dict:
                 if m4b and m4b.group(1).lower() not in _skip:
                     found["Model"] = m4b.group(1).title()
 
-    # Placement on Vehicle — first match wins (Driver/Passenger map to Left/Right)
-    for pat, val in [
-        (r'\bFRONT\b', "Front"), (r'\bREAR\b', "Rear"),
-        (r'\bLEFT\b', "Left"),   (r'\bRIGHT\b', "Right"),
-        (r'\bDRIVER\b', "Left"), (r'\bPASSENGER\b', "Right"),
-    ]:
-        if re.search(pat, title, re.IGNORECASE):
-            found["Placement on Vehicle"] = val
-            break
+    # Placement on Vehicle — combine end and side, e.g. "Front Left"
+    # (Driver/Passenger map to Left/Right)
+    ends  = []
+    sides = []
+    if re.search(r'\bFRONT\b', title, re.IGNORECASE):
+        ends.append("Front")
+    if re.search(r'\bREAR\b', title, re.IGNORECASE):
+        ends.append("Rear")
+    if re.search(r'\b(?:LEFT|DRIVER)\b', title, re.IGNORECASE):
+        sides.append("Left")
+    if re.search(r'\b(?:RIGHT|PASSENGER)\b', title, re.IGNORECASE):
+        sides.append("Right")
+
+    if ends and sides:
+        placement = [f"{end} {side}" for end in ends for side in sides]
+    else:
+        placement = ends + sides
+    if placement:
+        found["Placement on Vehicle"] = ", ".join(placement)
 
     # Type — common automotive part keywords in order of specificity
     for pat, part_type in [
@@ -3079,9 +3115,8 @@ def run_stage1(url: str, push: Callable[[dict], None]) -> dict:
     _step("category", "Matching eBay category...")
     aspect_df, category_id, cat_results = resolve_category(llm_output)
     matched_cat = cat_results["candidates"][0]["category"]
-    # Update main_dict category to LLM-corrected value (same as original notebook)
-    # This ensures scoring always compares against the corrected category
-    main_dict["categories"] = llm_output["category"]
+    # Keep the seller's own category in main_dict, so the "before" score can
+    # detect a wrong category. The corrected one is set in o_dict below.
     _step("category", "Category matched", data={
         "matched_category": matched_cat,
     })
@@ -3237,6 +3272,10 @@ def run_stage1(url: str, push: Callable[[dict], None]) -> dict:
         },
     ]
 
+    # The optimized listing uses the matched official category
+    o_dict = copy.deepcopy(clean_dict)
+    o_dict["categories"] = cat_results["candidates"][0]["category"]
+
     return {
         "main_dict":   main_dict,
         "clean_dict":  clean_dict,
@@ -3245,7 +3284,7 @@ def run_stage1(url: str, push: Callable[[dict], None]) -> dict:
         "cat_results": cat_results,
         "score_before": score_before,
         "audit_trail":  audit_trail,
-        "o_dict":       copy.deepcopy(clean_dict),
+        "o_dict":       o_dict,
         "optimized_title":       None,
         "optimized_description": None,
         # Admin pipeline trace (appended by run_stage2)
