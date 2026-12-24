@@ -1,7 +1,7 @@
 """
 Shows the raw data that SerpApi returns for one eBay listing.
 Use it when a listing shows no item specifics or no part number.
-Uses 1 SerpApi search. Does not use any LLM or Tavily quota.
+Uses 1 SerpApi search (2 if the first has no specs). Does not use any LLM or Tavily quota.
 
 Run from the backend folder:
     python check_listing.py "https://www.ebay.com/itm/154900587271"

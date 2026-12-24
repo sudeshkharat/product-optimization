@@ -80,7 +80,16 @@ def get_ebay_product_details(link: str) -> dict:
         "ebay_domain": "ebay.com",
         "api_key": SERPAPI_KEY,
     }
-    return GoogleSearch(params).get_dict()
+    data = GoogleSearch(params).get_dict()
+
+    # Sometimes SerpApi returns a listing without item specifics.
+    # Try one more time with fresh data (not from the SerpApi cache).
+    if not data.get("product_results", {}).get("specifications"):
+        params["no_cache"] = "true"
+        fresh = GoogleSearch(params).get_dict()
+        if fresh.get("product_results", {}).get("specifications"):
+            data = fresh
+    return data
 
 
 # Prefixes sellers paste before a part number in free-text fields.
@@ -320,7 +329,10 @@ def build_ebay_dict(product_data: dict, link: str = None) -> dict:
     product = product_data.get("product_results", {})
     # unescape turns "&#039;" back into a normal quote
     title       = html.unescape(product.get("title", ""))
-    description = product.get("short_description", "")
+    description = product.get("short_description", "") or ""
+    # This is eBay's standard advert text, not written by the seller
+    if description.startswith("Find many great new & used options"):
+        description = ""
     categories  = " : ".join(
         c["title"] for c in product.get("categories", [])
     )
@@ -3171,6 +3183,20 @@ def run_stage1(url: str, push: Callable[[dict], None]) -> dict:
     brand_list  = llm_output.get("brand_list", [])
     has_mpn     = bool(valid_mpns)
 
+    if has_mpn:
+        mpn_warning = None
+    elif not main_dict["item_specs"]:
+        mpn_warning = (
+            "eBay data for this listing came without any item specifics, so no part number "
+            "was found and web search was skipped. The listing may have ended. "
+            "The scores and specs here are based only on the title."
+        )
+    else:
+        mpn_warning = (
+            "No valid MPN found — OE/OEM and Interchange part numbers may be incomplete. "
+            "Spec fill relied on title keywords and brand name only."
+        )
+
     # Garbage specs that were removed during audit
     removed_specs = {
         k: v for k, v in main_dict.get("item_specs", {}).items()
@@ -3184,9 +3210,7 @@ def run_stage1(url: str, push: Callable[[dict], None]) -> dict:
         "mpn": {
             "found":  has_mpn,
             "values": valid_mpns,
-            "warning": None if has_mpn else
-                "No valid MPN found — OE/OEM and Interchange part numbers may be incomplete. "
-                "Spec fill relied on title keywords and brand name only.",
+            "warning": mpn_warning,
         },
         "brand": brand_list,
         "category": {
