@@ -7,6 +7,7 @@ import os
 import re
 import json
 import copy
+import html
 import zipfile
 from collections import Counter
 from typing import Callable, Optional
@@ -317,7 +318,8 @@ def _compute_data_quality_score(garbage_issues: list) -> dict:
 
 def build_ebay_dict(product_data: dict, link: str = None) -> dict:
     product = product_data.get("product_results", {})
-    title       = product.get("title", "")
+    # unescape turns "&#039;" back into a normal quote
+    title       = html.unescape(product.get("title", ""))
     description = product.get("short_description", "")
     categories  = " : ".join(
         c["title"] for c in product.get("categories", [])
@@ -952,6 +954,7 @@ Item Specs (semantic issues only — do NOT mention missing fields or fill %):
        critical and you can state it specifically (e.g. "Not compatible with VTEC-equipped
        EF chassis"). Never repeat vague exclusion phrases from the original.
     4. Condition note
+  Never write "genuine" or "OEM" unless the item specs have a Brand that is the same as the vehicle make.
   Rules: 150-400 words, factual only (use item specs as truth), no superlatives,
   no promo text, no contact info, mobile-friendly paragraphs.
   Return null ONLY if description_audit score_modifier is 0.
@@ -2251,6 +2254,7 @@ One sentence: Brand + Part name + OEM or aftermarket status + key fitment.
 OEM vs aftermarket: compare Brand field to Make field (case-insensitive).
   Same (e.g. Brand=Fiat, Make=Fiat) → "New, genuine OEM"
   Different (e.g. Brand=CEP, Make=Honda) → "New, aftermarket replacement"
+  Brand missing → do NOT write "genuine", "OEM" or "aftermarket" anywhere
 Example: "Genuine Porsche Front Right Bumper Outer Grille, 2011-2014 Cayenne (958), OEM part 95850568211."
 
 FITMENT
@@ -2462,12 +2466,15 @@ def _extract_from_title(title: str) -> dict:
     # Exclude: known noise words, ET-offset specs (ET39, ET41), and the already-captured Model.
     _noise = {"JDM", "EDM", "OEM", "NOS", "SIR", "VTG", "ABS", "ECU", "PCM", "LHD", "RHD"}
     model_upper = found.get("Model", "").upper()
+    # On wheels, "H2" is the rim edge (hump) type, not a chassis code
+    is_wheel = bool(re.search(r'\b(?:wheels?|rims?)\b', title, re.IGNORECASE))
     for m_ch in re.finditer(r'\b([A-Z]{1,3}[0-9]{1,2}[A-Z]?|[A-Z][0-9][A-Z][0-9]?)\b', title):
         code = m_ch.group(1).upper()
         if (code not in _noise
                 and code != model_upper
                 and len(code) >= 2
-                and not re.match(r'^ET\d+$', code)):   # wheel offset notation
+                and not re.match(r'^ET\d+$', code)     # wheel offset notation
+                and not (is_wheel and re.match(r'^E?H\d$', code))):   # rim type, e.g. H2
             found["Chassis Code"] = code
             break
 
@@ -2475,6 +2482,11 @@ def _extract_from_title(title: str) -> dict:
     m_ws = re.search(r'\b(\d+(?:\.\d+)?[Jj]?[xX]\d+)\b', title)
     if m_ws:
         found["Wheel Size"] = m_ws.group(1).upper().replace("X", "x")
+        # Width and diameter are both inside the size: "6.5Jx16" -> 6.5J and 16 in
+        if is_wheel:
+            width, diameter = found["Wheel Size"].split("x")
+            found["Rim Width"]    = width if width.endswith("J") else width + "J"
+            found["Rim Diameter"] = f"{diameter} in"
 
     # Wheel offset — ET value if present (e.g. ET39)
     m_et = re.search(r'\bET(\d+)\b', title, re.IGNORECASE)
@@ -2772,6 +2784,18 @@ def _post_process_title(title: str, formula_fields: dict) -> str:
             candidate = f"{token} {title}"
         return candidate if len(candidate) <= MAX else title
 
+    # Brand unknown: write the vehicle at the end, so the title does not start
+    # with "for", e.g. "Alloy Wheel 6.5Jx16 ET39 for Fiat 500"
+    if not brand and make:
+        rest = title
+        for word in (make, model, "for"):
+            if word:
+                rest = re.sub(r'(?<!\w)' + re.escape(word) + r'(?!\w)', " ", rest, flags=re.IGNORECASE)
+        rest = re.sub(r'\s+', " ", rest).strip()
+        candidate = f"{rest} for {make} {model}".strip()
+        if rest and len(candidate) <= MAX:
+            title = candidate
+
     # ── Stage B: required-field enforcement ───────────────────────────────────
     # B1. Model (vehicle identifier buyers search by)
     if model and not _in(title, model):
@@ -2809,8 +2833,10 @@ def _post_process_title(title: str, formula_fields: dict) -> str:
             title = candidate
 
     # ── Stage C: extend with SKU-defining specs while space allows ─────────────
+    # The wheel size (6.5Jx16) already has the diameter, so do not add it again
+    has_wheel_size = re.search(r'\d[Jj]?x\d', title) is not None
     _extend_candidates = [
-        formula_fields.get("Rim Diameter", ""),    # "16 inch" → "16\""
+        "" if has_wheel_size else formula_fields.get("Rim Diameter", ""),    # "16 inch" → "16\""
         formula_fields.get("Bolt Pattern", ""),     # "4 X 98 mm"
         formula_fields.get("Trim/Engine", ""),      # "H2"
         formula_fields.get("Color", ""),
